@@ -1,0 +1,331 @@
+:root {
+    --bg-main: #0b0b0b;
+    --bg-card: #141414;
+    --bg-input: #1f1f1f;
+    --accent: #ffffff;
+    --accent-soft: #bfbfbf;
+    --border: #2a2a2a;
+    --success: #3ddc97;
+    --error: #ff5c5c;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #000, #121212);
+    color: var(--accent);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    width: 100%;
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.header a {
+    color: var(--accent);
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- CENTER ---------- */
+.center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background-color: var(--bg-card);
+    padding: 35px 45px;
+    border-radius: 10px;
+    width: 420px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* ---------- INPUTS ---------- */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input);
+    color: var(--accent);
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input);
+    color: var(--accent);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-soft);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-soft);
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #dcdcdc;
+}
+
+/* ---------- LINKS ---------- */
+.link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.link a {
+    color: var(--accent-soft);
+}
+
+/* ---------- MESSAGES ---------- */
+.error {
+    color: var(--error);
+    margin-top: 15px;
+}
+
+.success {
+    color: var(--success);
+    margin-top: 15px;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--accent-soft);
+    font-weight: 500;
+}
+
+tr:hover {
+    background-color: #1c1c1c;
+}
+
+/* ---------- CONFIRMATION ---------- */
+.confirmation-card {
+    width: 560px;
+    max-width: 94vw;
+    border: 1px solid rgba(61, 220, 151, 0.25);
+    background:
+        radial-gradient(circle at top right, rgba(61, 220, 151, 0.14), transparent 45%),
+        var(--bg-card);
+}
+
+.confirmation-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 220, 151, 0.4);
+    background-color: rgba(61, 220, 151, 0.12);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.confirmation-title {
+    margin-top: 18px;
+    margin-bottom: 10px;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.confirmation-text {
+    color: var(--accent-soft);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.confirmation-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.confirmation-actions a {
+    flex: 1;
+    text-decoration: none;
+}
+
+.confirmation-actions button {
+    margin-top: 0;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: #262626;
+}
+
+@media (max-width: 640px) {
+    .confirmation-actions {
+        flex-direction: column;
+    }
+}
+
+/* ---------- RESERVATIONS ---------- */
+.reservations-card {
+    width: 860px;
+    max-width: 95vw;
+}
+
+.empty-message {
+    color: var(--accent-soft);
+    margin-top: 8px;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background-color: #1d1d1d;
+}
+
+.status-confirmed {
+    color: var(--success);
+    border-color: rgba(61, 220, 151, 0.45);
+    background-color: rgba(61, 220, 151, 0.14);
+}
+
+/* ---------- SEARCH ---------- */
+.search-card {
+    width: 860px;
+    max-width: 95vw;
+}
+
+.flight-results {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.flight-item {
+    border: 1px solid var(--border);
+    background-color: #181818;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.flight-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.flight-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+}
+
+.flight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--accent-soft);
+    font-size: 13px;
+}
+
+.flight-action {
+    min-width: 160px;
+}
+
+.flight-action button {
+    margin-top: 0;
+}
+
+@media (max-width: 720px) {
+    .flight-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .flight-action {
+        width: 100%;
+        min-width: 0;
+    }
+}
